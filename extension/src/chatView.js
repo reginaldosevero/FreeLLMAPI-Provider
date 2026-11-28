@@ -189,7 +189,7 @@ function registerChatView(context, getConfig, provider) {
   const vscode = require('vscode');
 
   disposables.push(
-    vscode.window.registerWebviewViewProvider('freellmapi/chatView', {
+    vscode.window.registerWebviewViewProvider('freellmapi.chatView', {
       resolveWebviewView(webview, _context, _token) {
         webview.options = {
           enableScripts: true,

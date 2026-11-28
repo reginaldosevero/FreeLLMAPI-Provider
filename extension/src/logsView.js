@@ -21,7 +21,7 @@ function registerLogsView(context, outputChannel) {
   };
 
   disposables.push(
-    vscode.window.createTreeView('freellmapi/logsView', { treeDataProvider })
+    vscode.window.createTreeView('freellmapi.logsView', { treeDataProvider })
   );
 
   context.subscriptions.push(...disposables);

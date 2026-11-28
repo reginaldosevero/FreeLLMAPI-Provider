@@ -269,7 +269,7 @@ function registerSettingsView(context, getConfig, applySettings, resetSettings, 
   const disposables = [];
 
   disposables.push(
-    vscode.window.registerWebviewViewProvider('freellmapi/settingsView', {
+    vscode.window.registerWebviewViewProvider('freellmapi.settingsView', {
       resolveWebviewView: async (webview, _context, _token) => {
         webview.options = {
           enableScripts: true,
