@@ -122,7 +122,7 @@
   "scripts": {
     "package": "npx @vscode/vsce package",
     "check": "node --check src/extension.js && node --check src/language-model-provider.js && node --check src/settings-panel.js",
-    "test": "node --test test/**/*.test.js"
+    "test": "node --test ../test/*.test.js"
   },
   "devDependencies": {
     "@vscode/vsce": "^3.9.2"

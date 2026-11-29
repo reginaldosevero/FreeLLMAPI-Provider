@@ -58,18 +58,35 @@ test('GET /health returns service status', async () => {
 });
 
 test('POST /v1/chat/completions returns OpenAI-compatible completion payload', async () => {
-  const app = createApp();
-  const response = await createRequest(app, 'POST', '/v1/chat/completions', {
-    model: 'demo-model',
-    messages: [{ role: 'user', content: 'Say hello in one sentence.' }],
-    temperature: 0.7,
-  });
+  const savedEnv = {
+    FREE_LLM_API_KEY: process.env.FREE_LLM_API_KEY,
+    OPENAI_API_KEY: process.env.OPENAI_API_KEY,
+  };
 
-  assert.equal(response.statusCode, 200);
-  assert.equal(response.body.object, 'chat.completion');
-  assert.ok(Array.isArray(response.body.choices));
-  assert.equal(response.body.choices[0].message.role, 'assistant');
-  assert.ok(response.body.choices[0].message.content.length > 0);
+  try {
+    delete process.env.FREE_LLM_API_KEY;
+    delete process.env.OPENAI_API_KEY;
+    const app = createApp();
+    const response = await createRequest(app, 'POST', '/v1/chat/completions', {
+      model: 'demo-model',
+      messages: [{ role: 'user', content: 'Say hello in one sentence.' }],
+      temperature: 0.7,
+    });
+
+    assert.equal(response.statusCode, 200);
+    assert.equal(response.body.object, 'chat.completion');
+    assert.ok(Array.isArray(response.body.choices));
+    assert.equal(response.body.choices[0].message.role, 'assistant');
+    assert.ok(response.body.choices[0].message.content.length > 0);
+  } finally {
+    for (const [key, value] of Object.entries(savedEnv)) {
+      if (value === undefined) {
+        delete process.env[key];
+      } else {
+        process.env[key] = value;
+      }
+    }
+  }
 });
 
 test('POST /v1/chat/completions appends the chat path to OPENAI_BASE_URL', async () => {
